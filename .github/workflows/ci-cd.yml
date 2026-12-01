@@ -37,13 +37,16 @@ jobs:
 
           sleep 3
 
-          echo "=== Test dari dalam container ==="
+          echo "=== STATUS CONTAINER ==="
+          podman ps -a
+
+          echo "=== TEST DARI DALAM CONTAINER ==="
           podman exec smoke curl -v http://127.0.0.1:8080/health
 
-          echo "=== Test dari runner ==="
-          curl -v http://localhost:8080/health
+          echo "=== TEST DARI RUNNER ==="
+          curl -v http://127.0.0.1:8080/health
 
-          echo "=== Container logs ==="
+          echo "=== LOG APLIKASI ==="
           podman logs smoke
 
       - name: Simpan image sebagai arsip
